@@ -9,7 +9,7 @@ INVITE = {
     # TODO: replace with the real family names
     "families": "With the blessings of both our families",
     # Wedding date & muhurtha time, ISO format WITH timezone (IST). The countdown and calendar use this.
-    "wedding": "2026-12-30T07:30:00+05:30",
+    "wedding": "2026-12-30T12:30:00+05:30",
     "date_text": "Wednesday, 30 December 2026",
     "blessing": "With the blessings of our elders and the love of our families, "
                 "we joyfully invite you to share in the celebration of our wedding.",
@@ -19,14 +19,14 @@ INVITE = {
         "address": "Bagalkot, Karnataka",        # TODO: add street / landmark
         "maps_url": "https://www.google.com/maps/search/?api=1&query=Sathya+Bodha+Sabha+Bhavana+Bagalkot",  # TODO: paste exact Maps link
         "phone": "+910000000000",                # TODO (used for the Call button)
-        "muhurat": "Muhurtha at 7:30 AM",
+        "muhurat": "Muhurtha 12:30 PM",
         "travel": "Parking available at the venue. Stay options nearby.",  # TODO
     },
 
     # Wedding functions / schedule ("muhurat" is optional and shown as an extra line on the card)
     "functions": [
         {"name": "Wedding", "emoji": "💍", "date": "30 Dec 2026", "time": "Morning",
-         "muhurat": "Muhurtha 7:30 AM", "color": "#9b0f2e"},
+         "muhurat": "Muhurtha 12:30 PM", "color": "#9b0f2e"},
         {"name": "Reception", "emoji": "🥂", "date": "30 Dec 2026", "time": "12:30 PM", "color": "#ff9f1c"},
     ],
 

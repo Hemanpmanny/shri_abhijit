@@ -581,8 +581,6 @@ body:not(.opened) #music{display:none!important}   /* the music button only appe
       <p style="margin-top:8px;font-size:13px;opacity:.85" id="venue-travel"></p>
       <div class="btn-row">
         <a class="btn" id="btn-maps" target="_blank" rel="noopener">Get directions</a>
-        <a class="btn ghost" id="btn-call">Call</a>
-        <button class="btn ghost" id="btn-cal" type="button">Add to calendar</button>
       </div>
     </div>
   </div>
@@ -973,7 +971,6 @@ function renderContent() {
   $('#venue-address').textContent = C.venue.address;
   $('#venue-travel').textContent = C.venue.travel;
   $('#btn-maps').href = C.venue.maps_url;
-  $('#btn-call').href = 'tel:' + C.venue.phone;
   $('#monogram').textContent = `${C.couple.bride[0] || ''} & ${C.couple.groom[0] || ''}`;
   $('#finale-date').textContent = C.date_text;
   $('#signoff').textContent = C.signoff;
@@ -1824,24 +1821,6 @@ $('#btn-share').addEventListener('click', async () => {
     try { await navigator.share({ title: 'Wedding Invitation', text, url }); return; } catch (e) { return; }
   }
   window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank', 'noopener');
-});
-
-/* ---------- calendar (.ics) ---------- */
-$('#btn-cal').addEventListener('click', () => {
-  const end = new Date(weddingTime.getTime() + 4 * 3600 * 1000);
-  const fmt = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wedding Invite//EN', 'BEGIN:VEVENT',
-    `UID:wedding-${Date.now()}@invite`, `DTSTAMP:${fmt(new Date())}`,
-    `DTSTART:${fmt(weddingTime)}`, `DTEND:${fmt(end)}`,
-    `SUMMARY:${C.couple.bride} & ${C.couple.groom} Wedding`,
-    `LOCATION:${C.venue.name}, ${C.venue.address}`,
-    'END:VEVENT', 'END:VCALENDAR'
-  ].join('\r\n');
-  const a = document.createElement('a');
-  a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
-  a.download = 'wedding.ics';
-  document.body.appendChild(a); a.click(); a.remove();
 });
 
 /* ---------- the wedding-date reveal: a rich celebration (scratch card #1 only) ---------- */
