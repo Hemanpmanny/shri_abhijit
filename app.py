@@ -10,6 +10,7 @@ Run locally:   streamlit run app.py
 from __future__ import annotations
 
 import base64
+import importlib
 import json
 import mimetypes
 from pathlib import Path
@@ -17,7 +18,11 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
-from config import INVITE
+import config
+
+# A running server keeps imported modules in memory, so after an update it can keep serving old details.
+# Reloading re-reads config.py from disk on every run.
+INVITE = importlib.reload(config).INVITE
 
 BASE = Path(__file__).resolve().parent
 TEMPLATE = BASE / "templates" / "index.html"
